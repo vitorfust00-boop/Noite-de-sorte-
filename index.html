@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#10120f">
+    <title>Noite de Sorte — cassino fictício</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Noite de Sorte, início">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>NOITE <span class="brand-light">DE SORTE</span></span>
+      </a>
+      <div class="wallet" aria-live="polite">
+        <span class="wallet-label">SALDO FICTÍCIO</span>
+        <strong><span aria-hidden="true">◈</span> <span id="balance">1.000</span></strong>
+      </div>
+    </header>
+
+    <main>
+      <section class="intro">
+        <span class="eyebrow"><span class="live-dot"></span> DIVERSÃO SEM DINHEIRO REAL</span>
+        <h1>A sorte está<br><em>na sua mão.</em></h1>
+        <p>Escolha seu jogo, aposte fichas fictícias e aproveite. Sem depósitos, sem prêmios em dinheiro — só diversão.</p>
+      </section>
+
+      <nav class="game-nav" aria-label="Escolha um jogo">
+        <button class="nav-button active" data-game="roulette" aria-current="page"><span>◉</span> Roleta</button>
+        <button class="nav-button" data-game="dice"><span>⚄</span> Dados</button>
+        <button class="nav-button" data-game="coin"><span>◐</span> Moeda</button>
+        <button class="nav-button" data-game="blackjack"><span>♠</span> Blackjack</button>
+      </nav>
+
+      <section class="game-card" id="roulette-game">
+        <div class="game-heading">
+          <div><span class="game-kicker">GIRE E TORÇA</span><h2>Roleta</h2></div>
+          <span class="payout-tag">Até 36×</span>
+        </div>
+        <div class="roulette-display">
+          <div class="wheel" id="roulette-wheel"><span id="roulette-result">?</span></div>
+          <p id="roulette-message" class="result-message" aria-live="polite">Escolha uma aposta para começar.</p>
+        </div>
+        <div class="form-grid">
+          <label class="field">Sua aposta
+            <select id="roulette-bet">
+              <option value="red">Vermelho · 2×</option>
+              <option value="black">Preto · 2×</option>
+              <option value="odd">Ímpar · 2×</option>
+              <option value="even">Par · 2×</option>
+              <option value="number">Número exato · 36×</option>
+            </select>
+          </label>
+          <label class="field" id="number-field" hidden>Número (0–36)
+            <input id="roulette-number" type="number" min="0" max="36" value="7">
+          </label>
+          <label class="field">Fichas
+            <input class="bet-input" id="roulette-stake" type="number" min="1" step="1" value="25">
+          </label>
+          <button class="action-button" id="spin-button">Girar roleta <span>↗</span></button>
+        </div>
+      </section>
+
+      <section class="game-card hidden" id="dice-game">
+        <div class="game-heading">
+          <div><span class="game-kicker">ROLE OS DADOS</span><h2>Dados</h2></div>
+          <span class="payout-tag">Até 2×</span>
+        </div>
+        <div class="dice-stage">
+          <div class="die" id="die-one" aria-label="Dado um">⚄</div>
+          <div class="die" id="die-two" aria-label="Dado dois">⚄</div>
+        </div>
+        <p id="dice-message" class="result-message" aria-live="polite">Adivinhe se a soma será alta ou baixa.</p>
+        <div class="form-grid">
+          <label class="field">Sua previsão
+            <select id="dice-pick"><option value="high">Alta (8–12)</option><option value="low">Baixa (2–6)</option></select>
+          </label>
+          <label class="field">Fichas
+            <input class="bet-input" id="dice-stake" type="number" min="1" step="1" value="25">
+          </label>
+          <button class="action-button" id="roll-button">Rolar dados <span>↗</span></button>
+        </div>
+      </section>
+
+      <section class="game-card hidden" id="coin-game">
+        <div class="game-heading">
+          <div><span class="game-kicker">CARA OU COROA</span><h2>Moeda</h2></div>
+          <span class="payout-tag">2×</span>
+        </div>
+        <div class="coin-stage"><div class="coin" id="coin-face">?</div></div>
+        <p id="coin-message" class="result-message" aria-live="polite">Escolha um lado e teste sua sorte.</p>
+        <div class="form-grid">
+          <label class="field">Seu lado
+            <select id="coin-pick"><option value="cara">Cara</option><option value="coroa">Coroa</option></select>
+          </label>
+          <label class="field">Fichas
+            <input class="bet-input" id="coin-stake" type="number" min="1" step="1" value="25">
+          </label>
+          <button class="action-button" id="flip-button">Jogar moeda <span>↗</span></button>
+        </div>
+      </section>
+
+      <section class="game-card hidden" id="blackjack-game">
+        <div class="game-heading">
+          <div><span class="game-kicker">CHEGUE PERTO DE 21</span><h2>Blackjack</h2></div>
+          <span class="payout-tag">Blackjack natural · 2,5×</span>
+        </div>
+        <div class="table">
+          <div class="hand">
+            <div class="hand-label"><span>CRUPIÊ</span><strong id="dealer-score">—</strong></div>
+            <div class="cards" id="dealer-cards"></div>
+          </div>
+          <div class="table-divider"><span>✦</span></div>
+          <div class="hand">
+            <div class="hand-label"><span>SUA MÃO</span><strong id="player-score">—</strong></div>
+            <div class="cards" id="player-cards"></div>
+          </div>
+        </div>
+        <p id="blackjack-message" class="result-message" aria-live="polite">Faça sua aposta para distribuir as cartas.</p>
+        <div class="form-grid blackjack-controls">
+          <label class="field">Fichas
+            <input class="bet-input" id="blackjack-stake" type="number" min="1" step="1" value="25">
+          </label>
+          <button class="action-button" id="deal-button">Distribuir <span>↗</span></button>
+          <button class="secondary-button" id="hit-button" disabled>Pedir</button>
+          <button class="secondary-button" id="stand-button" disabled>Parar</button>
+        </div>
+        <p class="rules-note">O crupiê para em 17. Um Ás vale 1 ou 11. Empate devolve sua aposta.</p>
+      </section>
+
+      <aside class="notice"><span aria-hidden="true">♧</span><p><strong>Jogo responsável:</strong> este é um projeto de entretenimento com saldo fictício. As fichas não têm valor monetário e não podem ser compradas, vendidas ou sacadas.</p></aside>
+    </main>
+    <footer>NOITE DE SORTE <span>·</span> FEITO PARA SE DIVERTIR</footer>
+  </body>
+</html>
