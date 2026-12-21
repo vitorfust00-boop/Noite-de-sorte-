@@ -1,5 +1,7 @@
 # Noite de Sorte
 
+[Acessar o cassino](https://vitorfust00-boop.github.io/Noite-de-sorte-/)
+
 Um mini cassino para entretenimento, com roleta, dados, cara ou coroa e Blackjack. O saldo usa apenas fichas fictícias salvas no navegador — não há depósitos, saques ou prêmios em dinheiro real.
 
 ## Como jogar
